@@ -1,1 +1,125 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Driver Connect | Admin</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+body { background:#f2f6fb; }
+.admin-wrap { max-width:1200px; margin:35px auto; padding:20px; }
+.admin-header {
+  background:#082b50; color:white; padding:25px;
+  border-radius:10px; display:flex;
+  justify-content:space-between; align-items:center;
+  gap:15px; flex-wrap:wrap;
+}
+.panel {
+  background:white; padding:25px; border-radius:10px;
+  margin-top:22px; box-shadow:0 5px 20px #082b5010;
+}
+.stats {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:15px; margin-top:20px;
+}
+.stat { padding:22px; background:white; border-radius:9px; }
+.stat strong { display:block; font-size:28px; color:#1764a5; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; min-width:600px; }
+td,th { padding:12px; text-align:left; border-bottom:1px solid #e3eaf0; }
+th { color:#082b50; }
+.small-btn {
+  padding:7px 12px; margin:3px; border:0;
+  border-radius:4px; cursor:pointer; background:#e8f1fa;
+}
+.danger { background:#ffe4e4; }
+.hidden { display:none !important; }
+#login { max-width:440px; margin:80px auto; padding:25px; background:white; border-radius:12px; }
+.admin-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.admin-tabs button { padding:10px 16px; cursor:pointer; border:0; border-radius:5px; }
+.admin-tabs button.active { background:#082b50; color:white; }
+#status { margin-top:12px; }
+@media(max-width:650px) { .stats { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h2>US Driver Connect</h2>
+  <p>Administrator Login</p>
+  <form id="login-form">
+    <input name="email" type="email" placeholder="Admin Email" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <p id="login-message"></p>
+</div>
+
+<main id="dashboard" class="admin-wrap hidden">
+  <div class="admin-header">
+    <div>
+      <h1>Recruitment Dashboard</h1>
+      <p>US Driver Connect Administration</p>
+    </div>
+    <button id="logout" class="btn">Logout</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">Total Jobs<strong id="total-jobs">0</strong></div>
+    <div class="stat">Employer Leads<strong id="total-employers">0</strong></div>
+    <div class="stat">Driver Applications<strong id="total-applications">0</strong></div>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="active" data-tab="applications">Applications</button>
+    <button data-tab="employers">Employer Leads</button>
+    <button data-tab="jobs">Manage Jobs</button>
+  </div>
+
+  <p id="status" role="status"></p>
+
+  <section class="panel" id="applications">
+    <h2>Driver Applications</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Name</th><th>Contact</th><th>License</th>
+          <th>Experience</th><th>Job</th><th>Status</th>
+        </tr></thead>
+        <tbody id="application-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="employers">
+    <h2>Employer Enquiries</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Company</th><th>Contact</th><th>Email</th>
+          <th>Driver Type</th><th>Quantity</th><th>Message</th>
+        </tr></thead>
+        <tbody id="employer-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="jobs">
+    <h2>Add New Job</h2>
+    <form id="job-form">
+      <input name="title" placeholder="Job Title" required>
+      <input name="category" placeholder="CDL Class A / CDL Class B" required>
+      <input name="location" placeholder="City, State" required>
+      <input name="salary" placeholder="Pay / Salary Information">
+      <textarea name="description" placeholder="Job Description" required></textarea>
+      <button class="btn">Publish Job</button>
+    </form>
+    <h2 style="margin-top:25px">Existing Jobs</h2>
+    <div id="job-rows"></div>
+  </section>
+</main>
+
+<script src="/admin.js" defer></script>
+</body>
+</html>
